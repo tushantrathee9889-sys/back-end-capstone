@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "ShopSphere E-Commerce Capstone API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@shopsphere.demo\",\n  \"password\": \"Customer@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@shopsphere.demo\",\n  \"password\": \"Admin@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Products - List & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/products?search=&category=electronics&sort=price_asc&page=1&limit=8"
+      }
+    },
+    {
+      "name": "4. Cart - Add Item (Protected)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/cart",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": \"<PRODUCT_ID>\",\n  \"quantity\": 1,\n  \"selectedVariant\": {\n    \"Color\": \"Matte Black\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Orders - Create Order (Mock Payment)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"addressId\": \"<ADDRESS_ID>\",\n  \"paymentMethod\": \"MOCK_UPI\",\n  \"simulatePaymentResult\": \"SUCCESS\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Admin - Dashboard Stats (Admin Only)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    }
+  ]
+}
